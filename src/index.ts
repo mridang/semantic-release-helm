@@ -365,4 +365,4 @@ async function publish(
 }
 
 // noinspection JSUnusedGlobalSymbols
-export default { verifyConditions, prepare, publish } as const;
+export default { verifyConditions, publish } as const;
