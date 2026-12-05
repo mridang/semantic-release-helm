@@ -30,7 +30,7 @@ export type Phase = 'verify' | 'prepare';
  */
 interface StepContext {
   /** Directory of the repository; the process directory when omitted. */
-  readonly cwd?: string;
+  readonly cwd: string;
   /** Receives the progress lines of the step. */
   readonly logger: Logger;
   /** The release being made, once semantic-release has decided it. */
