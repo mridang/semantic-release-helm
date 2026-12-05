@@ -1,5 +1,5 @@
 /**
- * @file Entry point that wires semantic-release lifecycle hooks to chart linting, packaging and publishing.
+ * @file Entry point that binds semantic-release lifecycle hooks to chart linting, packaging and publishing.
  */
 import { mkdir } from 'node:fs/promises';
 import SemanticReleaseError from '@semantic-release/error';
