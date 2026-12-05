@@ -19,6 +19,7 @@ import type { HelmPluginConfig } from './plugin-config.js';
 import type { Logger } from './command-runner.js';
 
 export type { ChartYaml } from './chart.js';
+export type { HelmPluginConfig } from './plugin-config.js';
 
 export type Phase = 'verify' | 'prepare';
 
