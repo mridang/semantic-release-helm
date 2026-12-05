@@ -25,7 +25,6 @@ export interface ChartYaml {
   apiVersion?: string;
   appVersion?: string;
   name: string;
-  version?: string;
   [key: string]: unknown;
 }
 
