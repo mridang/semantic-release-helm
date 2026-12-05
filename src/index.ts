@@ -288,7 +288,7 @@ async function publishToOci(
  * @param context - Semantic-release context (cwd, logger).
  * @throws SemanticReleaseError if no packaged charts are present.
  */
-export async function publish(
+async function publish(
   pluginConfig: HelmPluginConfig,
   context: StepContext,
   dryRun?: boolean,
