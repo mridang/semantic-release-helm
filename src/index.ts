@@ -291,6 +291,7 @@ async function publishToOci(
 export async function publish(
   pluginConfig: HelmPluginConfig,
   context: StepContext,
+  dryRun?: boolean,
 ): Promise<void> {
   const { logger, options, nextRelease } = context;
   const cwd = context.cwd ?? process.cwd();
