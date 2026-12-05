@@ -23,6 +23,7 @@ const TRAILING_NEWLINE = /\r?\n$/u;
 
 export interface ChartYaml {
   apiVersion?: string;
+  appVersion?: string;
   name: string;
   version?: string;
   [key: string]: unknown;
