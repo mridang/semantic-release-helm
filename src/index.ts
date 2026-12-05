@@ -20,6 +20,8 @@ import type { Logger } from './command-runner.js';
 
 export type { ChartYaml } from './chart.js';
 
+export type Phase = 'verify' | 'prepare';
+
 /**
  * What the plugin reads of a step's context. semantic-release hands every
  * step a larger context, which is assignable to this one; the release data
