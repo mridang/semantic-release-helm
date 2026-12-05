@@ -178,6 +178,7 @@ export async function verifyConditions(
 export async function prepare(
   pluginConfig: HelmPluginConfig,
   context: StepContext,
+  force: boolean,
 ): Promise<void> {
   const { nextRelease, logger } = context;
   const cwd = context.cwd ?? process.cwd();
