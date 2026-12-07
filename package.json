@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
+    "docs": "typedoc",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
@@ -74,6 +75,7 @@
     "semantic-release": "^25.0.1",
     "testcontainers": "^12.2.1",
     "ts-jest": "^29.4.0",
+    "typedoc": "^0.28.20",
     "typescript": "~6.0.3"
   },
   "publishConfig": {
@@ -81,6 +83,9 @@
   },
   "overrides": {
     "@eslint/core": "1.2.1",
-    "minimatch": "^11.0.9"
+    "minimatch": "^11.0.9",
+    "typedoc": {
+      "minimatch": "^10.2.5"
+    }
   }
 }
