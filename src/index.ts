@@ -179,7 +179,8 @@ export async function prepare(
 
   logger.log('prepare: starting');
 
-  const version = nextRelease.version;
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- callers outside semantic-release may omit this
+  const version = nextRelease?.version;
   if (!version) {
     throw new SemanticReleaseError(
       'Missing next release version.',
@@ -322,7 +323,8 @@ export async function publish(
         remote: cfg.getGhRepo(),
         branch: cfg.getGhBranch(),
         url: cfg.getGhUrl(),
-        repositoryUrl: options.repositoryUrl,
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- callers outside semantic-release may omit this
+        repositoryUrl: options?.repositoryUrl,
       })
     : undefined;
 
@@ -333,7 +335,8 @@ export async function publish(
     if (ghPlan) {
       await publishGhPages(here, ghPlan, {
         packages,
-        tag: nextRelease.gitTag,
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- callers outside semantic-release may omit this
+        tag: nextRelease?.gitTag,
         author: {
           name: process.env.GIT_AUTHOR_NAME || COMMIT_NAME,
           email: process.env.GIT_AUTHOR_EMAIL || COMMIT_EMAIL,
