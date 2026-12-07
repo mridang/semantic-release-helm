@@ -93,7 +93,7 @@ function logCaptured(text: string, logger: Logger): void {
  * @param sanitize - Turns a failure into the error that is logged and thrown. Defaults to redacting
  * credentials; a caller that passes secrets in the environment supplies one that also removes them.
  * @returns Trimmed standard output.
- * @rejects The sanitised error from the runner.
+ * @throws The sanitised error from the runner.
  * @example
  * ```ts
  * const version = await runLogged(run, 'git', ['--version'], { cwd: '/repo' }, logger);
