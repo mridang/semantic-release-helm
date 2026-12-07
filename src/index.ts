@@ -17,27 +17,23 @@ import { HelmConfig } from './plugin-config.js';
 import { redactCredentials } from './utils/redact.js';
 import type { HelmPluginConfig } from './plugin-config.js';
 import type { Logger } from './command-runner.js';
+import type {
+  PrepareContext,
+  PublishContext,
+  VerifyConditionsContext,
+} from 'semantic-release';
 
 export type { ChartYaml } from './chart.js';
-
-/**
- * What the plugin reads of a step's context. semantic-release hands every
- * step a larger context, which is assignable to this one; the release data
- * is optional here because a step called by other tooling may not have it.
- */
-interface StepContext {
-  /** Directory of the repository; the process directory when omitted. */
-  readonly cwd?: string;
-  /** Receives the progress lines of the step. */
-  readonly logger: Logger;
-  /** The release being made, once semantic-release has decided it. */
-  readonly nextRelease?: {
-    readonly version?: string;
-    readonly gitTag?: string;
-  };
-  /** The semantic-release options. */
-  readonly options?: { readonly repositoryUrl?: string };
-}
+export type { HelmPluginConfig } from './plugin-config.js';
+export type {
+  AddChannelContext,
+  AnalyzeCommitsContext,
+  BaseContext,
+  PrepareContext,
+  PublishContext,
+  VerifyConditionsContext,
+  VerifyReleaseContext,
+} from 'semantic-release';
 
 /** Author name for the gh-pages commit when none is configured. */
 const COMMIT_NAME = 'semantic-release-bot';
@@ -94,7 +90,7 @@ async function chartOf(
  */
 export async function verifyConditions(
   pluginConfig: HelmPluginConfig,
-  context: StepContext,
+  context: VerifyConditionsContext,
 ): Promise<void> {
   const { logger } = context;
   const cwd = context.cwd ?? process.cwd();
@@ -174,7 +170,7 @@ export async function verifyConditions(
  */
 export async function prepare(
   pluginConfig: HelmPluginConfig,
-  context: StepContext,
+  context: PrepareContext,
 ): Promise<void> {
   const { nextRelease, logger } = context;
   const cwd = context.cwd ?? process.cwd();
@@ -183,6 +179,7 @@ export async function prepare(
 
   logger.log('prepare: starting');
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- callers outside semantic-release may omit this
   const version = nextRelease?.version;
   if (!version) {
     throw new SemanticReleaseError(
@@ -286,7 +283,7 @@ async function publishToOci(
  */
 export async function publish(
   pluginConfig: HelmPluginConfig,
-  context: StepContext,
+  context: PublishContext,
 ): Promise<void> {
   const { logger, options, nextRelease } = context;
   const cwd = context.cwd ?? process.cwd();
@@ -326,6 +323,7 @@ export async function publish(
         remote: cfg.getGhRepo(),
         branch: cfg.getGhBranch(),
         url: cfg.getGhUrl(),
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- callers outside semantic-release may omit this
         repositoryUrl: options?.repositoryUrl,
       })
     : undefined;
@@ -337,6 +335,7 @@ export async function publish(
     if (ghPlan) {
       await publishGhPages(here, ghPlan, {
         packages,
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- callers outside semantic-release may omit this
         tag: nextRelease?.gitTag,
         author: {
           name: process.env.GIT_AUTHOR_NAME || COMMIT_NAME,

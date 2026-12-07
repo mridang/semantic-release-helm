@@ -104,7 +104,7 @@ export class ExecError extends Error {
  * @param args - Its arguments.
  * @param options - Working directory, extra environment, input, timeout and output limit.
  * @returns The standard output as a string.
- * @rejects ExecError when the program cannot be started, fails or times out; its message and
+ * @throws ExecError when the program cannot be started, fails or times out; its message and
  * output have credentials redacted.
  * @example
  * ```ts
