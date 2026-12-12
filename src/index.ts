@@ -168,7 +168,7 @@ export async function verifyConditions(
  * @param context - Semantic-release context (cwd, logger, nextRelease).
  * @throws SemanticReleaseError if required inputs are missing or invalid.
  */
-export async function prepare(
+export async function prepareRelease(
   pluginConfig: HelmPluginConfig,
   context: PrepareContext,
 ): Promise<void> {
@@ -359,4 +359,4 @@ export async function publish(
 }
 
 // noinspection JSUnusedGlobalSymbols
-export default { verifyConditions, prepare, publish } as const;
+export default { verifyConditions, prepare: prepareRelease, publish } as const;
